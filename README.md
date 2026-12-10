@@ -1,64 +1,91 @@
-# Astro Starter Kit: Blog
+<div align="center">
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template)
+  <img src="https://raw.githubusercontent.com/The13r0ken/The13r0ken/main/assets/profile-banner.svg" alt="The13r0ken — software, systems and creation" width="100%" />
 
-![Astro Template Preview](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
+  <h1>Hi, I'm LL.</h1>
+  <p><strong>Student developer · Curious about how things work</strong></p>
+  <p>
+    I explore the space between software, systems and design —<br/>
+    learning by building, experimenting and taking things apart.
+  </p>
 
-<!-- dash-content-start -->
+  <p>
+    <a href="https://github.com/The13r0ken">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://the13r0ken.github.io/The13r0ken/">Personal site</a>
+  </p>
 
-Create a blog with Astro and deploy it on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
+</div>
 
-Features:
+---
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-- ✅ Built-in Observability logging
+## About
 
-<!-- dash-content-end -->
+I'm a student with a broad interest in computer science and technology. I enjoy understanding not only how to use software, but also what happens underneath: how operating systems manage resources, how networks communicate, and how hardware and code fit together.
 
-## Getting Started
+I gravitate towards projects that combine technical curiosity with thoughtful design. I value clear explanations, minimal interfaces and the process of turning an idea into something that works.
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+## Areas I'm exploring
 
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/astro-blog-starter-template
-```
+- **Programming & computer science** — problem solving, algorithms and software design.
+- **Systems & architecture** — operating systems, computer architecture, Linux and low-level programming.
+- **Networking** — protocols, connectivity, debugging and understanding how the internet works.
+- **Web development** — building personal sites and interactive experiences with modern web technologies.
+- **Mathematics** — mathematical reasoning and its applications in computing and quantitative fields.
+- **Creative technology** — 3D experiments, digital photography, minimalist design and architecture.
 
-A live public deployment of this template is available at [https://astro-blog-starter-template.templates.workers.dev](https://astro-blog-starter-template.templates.workers.dev)
+## Tools and technologies
 
-## 🚀 Project Structure
+These are tools and areas I use, experiment with or want to understand more deeply — not a claim of equal proficiency in every technology.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Area | Technologies |
+|---|---|
+| Programming | Python · C/C++ · JavaScript · TypeScript |
+| Web | HTML · CSS · Astro |
+| Systems | Linux · Bash · ARM Assembly |
+| Workflow | Git · GitHub · VS Code |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## What I'd like to build
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+- Small tools that solve real problems.
+- Web experiences that are useful, fast and thoughtfully designed.
+- Experiments with operating systems, networking and older hardware.
+- Interactive visual projects that connect code with design.
+- Notes and write-ups that make complicated technical ideas easier to understand.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Featured
 
-## 🧞 Commands
+<div align="center">
 
-All commands are run from the root of the project, from a terminal:
+  <a href="https://github.com/The13r0ken/The13r0ken">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=The13r0ken&repo=The13r0ken&hide_border=true&theme=transparent" alt="The13r0ken website repository" />
+  </a>
 
-| Command                           | Action                                           |
-| :-------------------------------- | :----------------------------------------------- |
-| `npm install`                     | Installs dependencies                            |
-| `npm run dev`                     | Starts local dev server at `localhost:4321`      |
-| `npm run build`                   | Build your production site to `./dist/`          |
-| `npm run preview`                 | Preview your build locally, before deploying     |
-| `npm run astro ...`               | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help`         | Get help using the Astro CLI                     |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare        |
-| `npm wrangler tail`               | View real-time logs for all Workers              |
+</div>
 
-## 👀 Want to learn more?
+- **[Personal site](https://the13r0ken.github.io/The13r0ken/)** — an Astro-based personal website and blog, currently being developed.
+- **[Profile repository](https://github.com/The13r0ken/The13r0ken)** — the source for my profile README and personal site.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## GitHub activity
 
-## Credit
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=The13r0ken&show_icons=true&hide_border=true&theme=transparent&rank_icon=github" height="160" alt="GitHub statistics" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=The13r0ken&layout=compact&hide_border=true&theme=transparent" height="160" alt="Most used languages" />
+</div>
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+## Beyond the terminal
+
+Outside programming, I enjoy photography, black-and-white visual styles, minimalist spaces and architecture. I'm also interested in the mathematics behind technology and in how design can make complex things feel simple.
+
+## Find me
+
+- **GitHub:** [@The13r0ken](https://github.com/The13r0ken)
+- **Website:** [the13r0ken.github.io/The13r0ken](https://the13r0ken.github.io/The13r0ken/)
+
+The best way to reach me here is through GitHub.
+
+---
+
+<div align="center">
+  <sub>Stay curious. Keep building. Understand the details.</sub>
+</div>
