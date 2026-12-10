@@ -6,80 +6,49 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
-
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const heroSrc = heroImage
+  ? (heroImage.startsWith('/') ? `${base}${heroImage.slice(1)}` : heroImage)
+  : undefined;
 ---
-
 <html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
-
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
+  <head><BaseHead title={title} description={description} /></head>
+  <body>
+    <Header />
+    <main>
+      <article>
+        {heroSrc && <div class="hero-image"><img width={1020} height={510} src={heroSrc} alt="" /></div>}
+        <div class="prose">
+          <div class="title">
+            <div class="date">
+              <FormattedDate date={pubDate} />
+              {updatedDate && <div class="last-updated-on">Last updated on <FormattedDate date={updatedDate} /></div>}
+            </div>
+            <h1>{title}</h1>
+            <p class="description">{description}</p>
+            <hr />
+          </div>
+          <slot />
+        </div>
+      </article>
+    </main>
+    <Footer />
+  </body>
 </html>
+<style>
+  :global(body) { background:#090909; color:#f1f0ec; font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+  main { width:min(850px,calc(100% - 48px)); margin:0 auto; padding:70px 0 120px; }
+  .hero-image img { display:block; width:100%; max-height:420px; object-fit:cover; filter:grayscale(1); }
+  .prose { max-width:720px; margin:0 auto; padding:35px 0; color:#c4c3bd; }
+  .title { margin-bottom:35px; }
+  .date { color:#92918b; font:10px ui-monospace,monospace; letter-spacing:.1em; }
+  .last-updated-on { font-style:italic; margin-top:5px; }
+  h1 { color:#f1f0ec; font-size:clamp(2.5rem,6vw,4rem); line-height:1.05; letter-spacing:-.06em; font-weight:500; margin:20px 0 12px; }
+  .description { color:#92918b; }
+  hr { border:0; border-top:1px solid rgba(255,255,255,.16); margin-top:28px; }
+  .prose :global(p), .prose :global(li) { line-height:1.9; color:#b2b1ab; }
+  .prose :global(a) { color:#f1f0ec; }
+  .prose :global(h2), .prose :global(h3) { color:#f1f0ec; font-weight:500; }
+  @media(max-width:600px) { main { padding:45px 0 80px; } }
+</style>
