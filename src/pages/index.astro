@@ -3,48 +3,254 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const base = import.meta.env.BASE_URL;
+const interests = [
+  { number: '01', title: 'Software & computer science', text: 'Programming, algorithms, software design and the satisfaction of making an idea work.' },
+  { number: '02', title: 'Systems & architecture', text: 'Operating systems, Linux, computer architecture, low-level programming and legacy hardware.' },
+  { number: '03', title: 'Networks & the internet', text: 'Protocols, connectivity, debugging and understanding what happens behind an everyday connection.' },
+  { number: '04', title: 'Mathematics & quantitative ideas', text: 'Mathematical reasoning, computational thinking and the ideas behind quantitative fields.' },
+  { number: '05', title: 'Creative technology', text: 'Web experiences, interactive 3D, digital photography, architecture and minimalist visual design.' },
+];
+const tools = ['Python', 'C / C++', 'JavaScript', 'TypeScript', 'HTML & CSS', 'Astro', 'Linux', 'Bash', 'Git', 'ARM Assembly'];
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={`${base}profile-banner.svg`} />
+    <meta name="theme-color" content="#090909" />
+  </head>
+  <body>
+    <Header />
+    <main class="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> PERSONAL SPACE / 2026</p>
+          <h1 id="hero-title">Curious about<br /><span>how things work.</span></h1>
+          <p class="hero-lede">
+            I'm LL — a student exploring the intersection of software, systems and design.
+            I learn by building, experimenting, and looking a little closer at the details.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-light" href="https://github.com/The13r0ken" target="_blank" rel="noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href={`${base}blog/`}>Read the journal <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-meta">
+            <span>BASED IN / HONG KONG & BEYOND</span>
+            <span>FOCUS / LEARN · BUILD · REFINE</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Abstract geometric illustration">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="cross cross-a"></div>
+          <div class="cross cross-b"></div>
+          <div class="art-core"><span>13</span></div>
+          <div class="art-caption">A STUDY IN SYSTEMS<br />AND CONNECTIONS</div>
+          <div class="art-index">FIG. 001 — CURIOSITY</div>
+        </div>
+      </section>
+
+      <section class="intro section-block" aria-labelledby="intro-title">
+        <div class="section-label"><span>01</span> / A LITTLE ABOUT ME</div>
+        <div class="intro-content">
+          <h2 id="intro-title">More than using technology.<br /><span>Understanding it.</span></h2>
+          <p>
+            I enjoy exploring both the visible and invisible sides of technology: the interface
+            someone interacts with, and the systems, protocols and decisions underneath it.
+            That curiosity takes me from web development to Linux, from older computers to
+            mathematical ideas.
+          </p>
+          <p>
+            I also care about how things feel. I’m drawn to restrained interfaces, black-and-white
+            photography, thoughtful architecture and designs that make complicated things feel simple.
+          </p>
+          <a class="underlined-link" href={`${base}about/`}>A little more about me <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="interests section-block" aria-labelledby="interests-title">
+        <div class="section-label"><span>02</span> / AREAS OF CURIOSITY</div>
+        <div class="section-heading">
+          <h2 id="interests-title">Things I like<br /><span>to explore.</span></h2>
+          <p>Not a checklist of expertise — a map of questions I keep coming back to.</p>
+        </div>
+        <div class="interest-list">
+          {interests.map((item) => (
+            <article class="interest-item">
+              <span class="interest-number">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span class="interest-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="toolkit section-block" aria-labelledby="toolkit-title">
+        <div class="section-label"><span>03</span> / CURRENT TOOLKIT</div>
+        <div class="toolkit-layout">
+          <div>
+            <h2 id="toolkit-title">Tools for<br /><span>thinking & making.</span></h2>
+            <p class="muted-copy">Technologies I use, experiment with or am actively learning. Familiarity varies by tool.</p>
+          </div>
+          <div class="tool-tags">
+            {tools.map((tool) => <span>{tool}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="work section-block" aria-labelledby="work-title">
+        <div class="section-label"><span>04</span> / SELECTED WORK</div>
+        <div class="section-heading">
+          <h2 id="work-title">A place for<br /><span>experiments.</span></h2>
+          <p>Small steps, prototypes and ongoing work. More projects will appear here as they take shape.</p>
+        </div>
+        <a class="project-card" href="https://github.com/The13r0ken/The13r0ken" target="_blank" rel="noreferrer">
+          <div class="project-mark"><span>13</span><i></i></div>
+          <div class="project-copy">
+            <span class="project-type">PERSONAL PLATFORM / ASTRO</span>
+            <h3>The personal website</h3>
+            <p>A home for notes, ideas and experiments — built with Astro and shaped over time.</p>
+            <span class="project-link">VIEW SOURCE ON GITHUB <b aria-hidden="true">↗</b></span>
+          </div>
+          <span class="project-index">01 / 01</span>
+        </a>
+      </section>
+
+      <section class="outside section-block" aria-labelledby="outside-title">
+        <div class="section-label"><span>05</span> / OUTSIDE THE SCREEN</div>
+        <div class="outside-content">
+          <h2 id="outside-title">A different<br /><span>perspective.</span></h2>
+          <div>
+            <p>
+              Photography, monochrome imagery, minimalist spaces and architecture are part of
+              what keeps me inspired. I like observing how light, proportion and negative space
+              can change the way we experience a place.
+            </p>
+            <p class="outside-note">OBSERVE CLOSELY. MAKE THOUGHTFULLY.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">HAVE SOMETHING INTERESTING?</p>
+        <h2 id="contact-title">Let's connect.</h2>
+        <p>I'm always glad to discover thoughtful projects, useful ideas and interesting conversations.</p>
+        <a class="button button-light" href="https://github.com/The13r0ken" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <Footer />
+  </body>
 </html>
+
+<style>
+  :global(:root) { color-scheme: dark; --ink: #090909; --paper: #f1f0ec; --muted: #a09f99; --line: rgba(255,255,255,.15); }
+  :global(html) { scroll-behavior: smooth; background: var(--ink); }
+  :global(body) { margin: 0; background: var(--ink); color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  :global(body::selection) { background: #f1f0ec; color: #090909; }
+  :global(a) { color: inherit; }
+  .home { width: min(1120px, calc(100% - 64px)); padding: 0 0 0; margin: 0 auto; }
+  .hero { min-height: 660px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 56px; padding: 74px 0 90px; border-bottom: 1px solid var(--line); }
+  .eyebrow, .section-label, .hero-meta, .art-caption, .art-index, .project-type, .project-link, .outside-note { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; font-size: 10px; }
+  .eyebrow { color: #b7b6b0; display: flex; align-items: center; gap: 10px; }
+  .status-dot { width: 7px; height: 7px; background: #d9d8d1; border-radius: 50%; box-shadow: 0 0 12px rgba(255,255,255,.5); }
+  h1, h2, h3, p { margin-top: 0; }
+  .hero h1 { font-size: clamp(3.5rem, 7.1vw, 6.3rem); line-height: .98; letter-spacing: -.075em; font-weight: 550; margin: 28px 0; }
+  .hero h1 span, h2 span { color: #777771; }
+  .hero-lede { max-width: 500px; color: #b6b5af; font-size: 17px; line-height: 1.8; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-top: 34px; }
+  .button { display: inline-flex; align-items: center; gap: 22px; text-decoration: none; padding: 13px 18px; font-size: 13px; transition: transform .2s ease, background .2s ease; }
+  .button:hover { transform: translateY(-2px); }
+  .button-light { background: var(--paper); color: var(--ink); }
+  .button-light:hover { background: white; color: var(--ink); }
+  .text-link, .underlined-link { color: var(--paper); font-size: 13px; text-decoration: none; border-bottom: 1px solid #777; padding-bottom: 5px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; color: #777771; margin-top: 70px; font-size: 9px; }
+  .hero-art { height: 430px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at center, #1c1c1a 0, #10100f 42%, #090909 72%); border: 1px solid rgba(255,255,255,.09); }
+  .hero-art::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; mask-image: linear-gradient(transparent, black 20%, black 80%, transparent); }
+  .orbit { position: absolute; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
+  .orbit-one { transform: scaleY(.43) rotate(32deg); }
+  .orbit-two { transform: scaleY(.43) rotate(-32deg); }
+  .orbit-three { width: 210px; height: 210px; border-color: rgba(255,255,255,.13); }
+  .art-core { width: 94px; height: 94px; border: 1px solid rgba(255,255,255,.7); display: grid; place-items: center; transform: rotate(45deg); background: rgba(255,255,255,.04); box-shadow: 0 0 55px rgba(255,255,255,.08); }
+  .art-core span { transform: rotate(-45deg); font-family: Georgia, serif; font-size: 31px; color: #f1f0ec; }
+  .cross { position: absolute; width: 8px; height: 8px; border: 1px solid #d9d8d1; transform: rotate(45deg); }
+  .cross-a { top: 25%; left: 28%; }
+  .cross-b { right: 24%; bottom: 27%; width: 5px; height: 5px; }
+  .art-caption, .art-index { position: absolute; color: #777771; font-size: 8px; line-height: 1.7; }
+  .art-caption { left: 22px; bottom: 20px; }
+  .art-index { right: 22px; top: 20px; }
+  .section-block { padding: 100px 0; border-bottom: 1px solid var(--line); }
+  .section-label { color: #898982; font-size: 10px; }
+  .section-label span { color: var(--paper); margin-right: 8px; }
+  .intro { display: grid; grid-template-columns: .75fr 1.25fr; gap: 60px; }
+  .intro h2, .section-heading h2, .toolkit h2, .outside h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.04; letter-spacing: -.065em; font-weight: 500; margin-bottom: 26px; }
+  .intro-content { max-width: 670px; }
+  .intro-content p, .outside-content p { color: #aaa9a3; font-size: 16px; line-height: 1.9; }
+  .underlined-link { display: inline-block; margin-top: 16px; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin: 40px 0 54px; }
+  .section-heading h2 { margin: 0; }
+  .section-heading p { max-width: 310px; color: #92918b; font-size: 14px; margin-bottom: 5px; }
+  .interest-list { border-top: 1px solid var(--line); }
+  .interest-item { display: grid; grid-template-columns: 60px 1fr 1.05fr 20px; align-items: center; gap: 24px; padding: 25px 0; border-bottom: 1px solid var(--line); }
+  .interest-number { color: #777771; font: 11px ui-monospace, monospace; }
+  .interest-item h3 { font-size: 17px; font-weight: 500; margin: 0; }
+  .interest-item p { color: #92918b; font-size: 13px; margin: 0; line-height: 1.7; }
+  .interest-arrow { color: #777771; text-align: right; }
+  .toolkit-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; margin-top: 42px; align-items: center; }
+  .muted-copy { max-width: 340px; color: #92918b; font-size: 14px; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-tags span { padding: 10px 14px; border: 1px solid var(--line); color: #c5c4be; font-size: 12px; }
+  .project-card { position: relative; display: grid; grid-template-columns: 260px 1fr 60px; gap: 34px; align-items: center; padding: 28px; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s ease, background .2s ease; }
+  .project-card:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.025); color: var(--paper); }
+  .project-mark { aspect-ratio: 1.5; display: grid; place-items: center; position: relative; overflow: hidden; background: radial-gradient(circle, #292927, #111); border: 1px solid rgba(255,255,255,.1); }
+  .project-mark::before, .project-mark::after { content: ""; position: absolute; width: 170px; height: 70px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; transform: rotate(35deg); }
+  .project-mark::after { transform: rotate(-35deg); }
+  .project-mark span { font: 38px Georgia, serif; z-index: 1; }
+  .project-mark i { position: absolute; width: 8px; height: 8px; background: white; border-radius: 50%; }
+  .project-type { color: #8b8a84; font-size: 9px; }
+  .project-copy h3 { font-size: 24px; font-weight: 500; margin: 10px 0; }
+  .project-copy p { color: #92918b; font-size: 13px; margin-bottom: 18px; }
+  .project-link { color: #c8c7c1; font-size: 9px; }
+  .project-link b { margin-left: 8px; }
+  .project-index { color: #777771; font: 10px ui-monospace, monospace; text-align: right; align-self: start; }
+  .outside-content { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 42px; }
+  .outside-content p { max-width: 470px; }
+  .outside-note { color: #777771; margin-top: 35px; font-size: 9px; }
+  .contact { padding: 100px 20px 110px; text-align: center; }
+  .contact .eyebrow { justify-content: center; color: #888780; }
+  .contact h2 { font-size: clamp(3rem, 7vw, 5.4rem); letter-spacing: -.07em; font-weight: 500; margin: 16px 0; }
+  .contact > p:not(.eyebrow) { max-width: 460px; margin: 0 auto 28px; color: #9a9993; font-size: 14px; }
+  @media (max-width: 800px) {
+    .home { width: min(100% - 40px, 620px); }
+    .hero { grid-template-columns: 1fr; gap: 48px; padding: 72px 0 65px; }
+    .hero-art { height: 330px; }
+    .hero-meta { margin-top: 45px; }
+    .intro { grid-template-columns: 1fr; gap: 30px; }
+    .toolkit-layout, .outside-content { grid-template-columns: 1fr; gap: 30px; }
+    .section-heading { display: block; }
+    .section-heading p { margin-top: 20px; }
+    .interest-item { grid-template-columns: 34px 1fr 20px; gap: 12px; }
+    .interest-item p { grid-column: 2 / 3; }
+    .interest-arrow { grid-column: 3; grid-row: 1; }
+    .project-card { grid-template-columns: 120px 1fr; gap: 20px; padding: 18px; }
+    .project-index { display: none; }
+  }
+  @media (max-width: 480px) {
+    .home { width: calc(100% - 36px); }
+    .hero h1 { font-size: clamp(3rem, 14vw, 4.2rem); }
+    .hero-lede { font-size: 15px; }
+    .hero-art { height: 280px; }
+    .section-block { padding: 72px 0; }
+    .intro h2, .section-heading h2, .toolkit h2, .outside h2 { font-size: 2.7rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-mark { aspect-ratio: 2.4; }
+    .contact { padding: 75px 0 85px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+</style>
