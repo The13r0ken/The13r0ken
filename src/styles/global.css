@@ -5,13 +5,13 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	--accent: #e2ded3;
+	--accent-dark: #c9c3b5;
+	--black: 241, 240, 236;
+	--gray: 160, 158, 150;
+	--gray-light: 65, 63, 58;
+	--gray-dark: 225, 222, 214;
+	--gray-gradient: rgba(var(--gray-light), 50%), #090909;
 	--box-shadow:
 		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
 		0 16px 32px rgba(var(--gray), 33%);
@@ -107,7 +107,7 @@ img {
 }
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
+	background-color: #242320; color: #e5e3dc;
 	border-radius: 2px;
 }
 pre {
@@ -125,7 +125,7 @@ blockquote {
 }
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid rgba(255,255,255,.16);
 }
 @media (max-width: 720px) {
 	body {
