@@ -2,7 +2,7 @@
 
   <img src="https://raw.githubusercontent.com/The13r0ken/The13r0ken/main/assets/profile-banner.svg" alt="The13r0ken — software, systems and creation" width="100%" />
 
-  <h1>Hi, I'm LL.</h1>
+  <h1>Hi, I'm The13r0ken.</h1>
   <p><strong>Student developer · Curious about how things work</strong></p>
   <p>
     I explore the space between software, systems and design —<br/>
