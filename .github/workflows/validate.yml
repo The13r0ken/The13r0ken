@@ -22,30 +22,23 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.23.5
           cache: npm
-      - name: Regenerate lockfile without Cloudflare packages
+      - name: Regenerate lockfile for the upgraded dependency set
         run: npm install --package-lock-only --ignore-scripts
-      - name: Install dependencies
-        run: npm ci
-      - name: Apply compatible security fixes
-        run: npm audit fix
-      - name: Generate PNG social preview
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
-          magick assets/profile-banner.svg -background '#090909' -resize '1200x630^' -gravity center -extent 1200x630 public/og-image.png
-      - name: Build and type-check
-        run: npm run check
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
-      - name: Commit refreshed lockfile and preview image
+      - name: Commit regenerated lockfile
         if: github.event_name == 'pull_request'
         run: |
-          if ! git diff --quiet -- package-lock.json public/og-image.png; then
+          if ! git diff --quiet -- package-lock.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add package-lock.json public/og-image.png
-            git commit -m 'chore: refresh npm lockfile and social preview [skip ci]'
+            git add package-lock.json
+            git commit -m 'chore: regenerate npm lockfile [skip ci]'
             git push
           fi
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build and type-check
+        run: npm run check
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
