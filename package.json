@@ -12,10 +12,10 @@
     "check": "astro build && tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2",
     "typescript": "^5.9.3"
   }
 }
