@@ -7,6 +7,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://the13r0ken.github.io",
   base: "/The13r0ken",
+  trailingSlash: "always",
   output: "static",
   integrations: [mdx(), sitemap()],
 });
