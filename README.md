@@ -45,26 +45,9 @@ These are tools and areas I use, experiment with or want to understand more deep
 | Systems | Linux · Bash · ARM Assembly |
 | Workflow | Git · GitHub · VS Code |
 
-## What I'd like to build
-
-- Small tools that solve real problems.
-- Web experiences that are useful, fast and thoughtfully designed.
-- Experiments with operating systems, networking and older hardware.
-- Interactive visual projects that connect code with design.
-- Notes and write-ups that make complicated technical ideas easier to understand.
-
 ## Featured
 
-<div align="center">
-
-  <a href="https://github.com/The13r0ken/The13r0ken">
-    <img src="https://github-readme-stats.vercel.app/api/pin/?username=The13r0ken&repo=The13r0ken&hide_border=true&theme=transparent" alt="The13r0ken website repository" />
-  </a>
-
-</div>
-
-- **[Personal site](https://the13r0ken.github.io/The13r0ken/)** — an Astro-based personal website and blog, currently being developed.
-- **[Profile repository](https://github.com/The13r0ken/The13r0ken)** — the source for my profile README and personal site.
+- **[Personal site](https://the13r0ken.github.io/The13r0ken/)** — an Astro-based personal website and journal, built and maintained as an ongoing project.
 
 ## GitHub activity
 

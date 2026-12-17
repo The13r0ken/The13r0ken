@@ -12,7 +12,7 @@ const pathname = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname
   : `${base}${Astro.url.pathname.replace(/^\//, '')}`;
 const canonicalURL = new URL(pathname, Astro.site);
-const { title, description, image = `${base}blog-placeholder-1.jpg` } = Astro.props;
+const { title, description, image = `${base}og-image.png` } = Astro.props;
 const imageURL = new URL(image, Astro.site);
 ---
 

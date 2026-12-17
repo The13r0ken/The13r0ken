@@ -1,0 +1,44 @@
+name: Validate GitHub Pages site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, fix/github-pages-paths-and-cleanup]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+      - name: Regenerate lockfile for the upgraded dependency set
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Commit regenerated lockfile
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add package-lock.json
+            git commit -m 'chore: regenerate npm lockfile [skip ci]'
+            git push
+          fi
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build and type-check
+        run: npm run check
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
